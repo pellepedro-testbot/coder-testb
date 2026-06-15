@@ -1,0 +1,58 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"token_name\": \"skyramp-create-token-1749600000\", \"lifetime\": 86400000000000}",
+    "ResponseBody": "{\"key\": \"string\"}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Coder-Session-Token": [
+        "SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/v2/users/me/keys/tokens",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 8093,
+    "Timestamp": "2026-06-15T10:58:53.601Z",
+    "Scheme": "http"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "[]",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Coder-Session-Token": [
+        "SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/v2/users/me/keys/tokens",
+    "QueryParams": {
+      "token_name": [
+        "skyramp-nonexistent-name-xyz-1749600000"
+      ]
+    },
+    "StatusCode": 200,
+    "Port": 8093,
+    "Timestamp": "2026-06-15T10:58:53.601Z",
+    "Scheme": "http"
+  }
+]
