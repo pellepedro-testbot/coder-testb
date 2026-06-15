@@ -1,0 +1,54 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"email\": \"testuser-1749999999@example.com\", \"username\": \"testuser-1749999999\", \"password\": \"TestPassword123!\", \"login_type\": \"password\"}",
+    "ResponseBody": "{\"id\": \"550e8400-e29b-41d4-a716-446655440000\", \"username\": \"testuser-1749999999\", \"email\": \"testuser-1749999999@example.com\", \"status\": \"active\", \"login_type\": \"password\"}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Coder-Session-Token": [
+        "SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/v2/users",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 8093,
+    "Timestamp": "2026-06-15T03:42:48.112Z",
+    "Scheme": "http"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"id\": \"550e8400-e29b-41d4-a716-446655440000\", \"username\": \"testuser-1749999999\", \"email\": \"testuser-1749999999@example.com\", \"status\": \"active\"}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Coder-Session-Token": [
+        "SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/v2/users/550e8400-e29b-41d4-a716-446655440000",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 8093,
+    "Timestamp": "2026-06-15T03:42:48.112Z",
+    "Scheme": "http"
+  }
+]
