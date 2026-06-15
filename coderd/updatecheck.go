@@ -13,6 +13,11 @@ import (
 	"github.com/coder/coder/v2/codersdk"
 )
 
+// updateCheck reports whether the running server is the latest available
+// release. When update checking is disabled, the response always reflects the
+// running version and marks it as current. Callers should treat a missing or
+// empty URL field as an indication that no upgrade link is available.
+//
 // @Summary Update check
 // @ID update-check
 // @Produce json
