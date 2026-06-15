@@ -306,8 +306,9 @@ func (api *API) apiKeyByName(rw http.ResponseWriter, r *http.Request) {
 // @Produce json
 // @Tags Users
 // @Param user path string true "User ID, name, or me"
-// @Success 200 {array} codersdk.APIKey
 // @Param include_expired query bool false "Include expired tokens in the list"
+// @Param token_name query string false "Filter tokens by exact name"
+// @Success 200 {array} codersdk.APIKey
 // @Router /api/v2/users/{user}/keys/tokens [get]
 func (api *API) tokens(rw http.ResponseWriter, r *http.Request) {
 	var (
@@ -319,6 +320,7 @@ func (api *API) tokens(rw http.ResponseWriter, r *http.Request) {
 		includeAll, _     = strconv.ParseBool(queryStr)
 		expiredStr        = r.URL.Query().Get("include_expired")
 		includeExpired, _ = strconv.ParseBool(expiredStr)
+		tokenName         = r.URL.Query().Get("token_name")
 	)
 
 	if includeAll {
@@ -353,6 +355,17 @@ func (api *API) tokens(rw http.ResponseWriter, r *http.Request) {
 			Detail:  err.Error(),
 		})
 		return
+	}
+
+	// Filter by token name when the caller provides the token_name query param.
+	if tokenName != "" {
+		filtered := keys[:0]
+		for _, key := range keys {
+			if key.TokenName == tokenName {
+				filtered = append(filtered, key)
+			}
+		}
+		keys = filtered
 	}
 
 	var userIDs []uuid.UUID
