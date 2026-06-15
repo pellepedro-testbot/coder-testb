@@ -1,0 +1,21 @@
+# Skyramp Workspace Configuration
+workspace:
+  repoName: pellepedro-testbot/coder-testb
+  repoUrl: https://github.com/pellepedro-testbot/coder-testb
+metadata:
+  schemaVersion: v1
+services:
+  - serviceName: coder-testb-server
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp
+    api:
+      schemaPath: http://localhost:8093/swagger/doc.json
+      authType: token
+      authHeader: Coder-Session-Token
+      authScheme: ""
+      baseUrl: http://localhost:8093
+    runtimeDetails:
+      serverStartCommand: docker compose -f deployment-testbot/docker-compose.yml up -d --build
+      runtime: docker
+      dockerNetwork: deployment-testbot_default
