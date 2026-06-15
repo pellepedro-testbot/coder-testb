@@ -23,7 +23,7 @@ jobs:
       # testbot v0.10.x inputs are camelCase.
       # SUT = Coder built from source (slim/no-frontend) on :8093 (Coder-Session-Token auth).
       # Build is heavy (~10-15 min); targetReadyCheckTimeout set to 1200 s.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - uses: skyramp/testbot@v0.10.4
