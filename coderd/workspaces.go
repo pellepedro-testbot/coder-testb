@@ -1615,7 +1615,7 @@ func (api *API) putExtendWorkspace(rw http.ResponseWriter, r *http.Request) {
 			resp.Message = "Cannot extend workspace: " + err.Error()
 			return err
 		}
-		if !build.MaxDeadline.IsZero() && newDeadline.After(build.MaxDeadline) {
+		if workspaceDeadlineExceedsMax(newDeadline, build.MaxDeadline) {
 			code = http.StatusBadRequest
 			resp.Message = "Cannot extend workspace beyond max deadline."
 			return xerrors.New("Cannot extend workspace: deadline is beyond max deadline imposed by template")
@@ -2924,6 +2924,13 @@ func validWorkspaceDeadline(now, startedAt, newDeadline time.Time) error {
 	}
 
 	return nil
+}
+
+// workspaceDeadlineExceedsMax reports whether newDeadline falls after the
+// template-imposed maximum deadline. A zero maxDeadline means no upper bound
+// is set, and the function always returns false in that case.
+func workspaceDeadlineExceedsMax(newDeadline, maxDeadline time.Time) bool {
+	return !maxDeadline.IsZero() && newDeadline.After(maxDeadline)
 }
 
 func validWorkspaceSchedule(s *string) (sql.NullString, error) {
